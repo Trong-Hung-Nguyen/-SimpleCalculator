@@ -1,6 +1,8 @@
+
 using System;
 using System.Drawing;
 using System.Windows.Forms;
+
 namespace SimpleCalculator;
 
 public partial class Form1 : Form
@@ -41,8 +43,23 @@ public partial class Form1 : Form
             lblResult
         });
 
+        // Addition
         AddButton("+", 20, (a, b) => a + b);
+
+        // Subtraction
         AddButton("-", 90, (a, b) => a - b);
+
+        // Multiplication
+        AddButton("×", 160, (a, b) => a * b);
+
+        // Division
+        AddButton("÷", 230, (a, b) =>
+        {
+            if (b == 0)
+                throw new DivideByZeroException();
+
+            return a / b;
+        });
     }
 
     private void AddButton(
