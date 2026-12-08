@@ -32,7 +32,13 @@ public partial class Form1 : Form
     public Form1()
     {
         InitializeComponent();
+        string path = System.IO.Path.Combine(
+        AppContext.BaseDirectory, "Help.txt");
 
+        if (System.IO.File.Exists(path))
+            MessageBox.Show(System.IO.File.ReadAllText(path));
+        else
+            MessageBox.Show("Help.txt is missing.");
         Text = "SimpleCalculator";
         ClientSize = new Size(320, 150);
 
@@ -98,5 +104,10 @@ public partial class Form1 : Form
         {
             lblResult.Text = "Cannot divide by zero.";
         }
+    }
+
+    private void Form1_Load(object sender, EventArgs e)
+    {
+
     }
 }
